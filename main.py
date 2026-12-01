@@ -74,6 +74,8 @@ def sr(bm,bk,wm,wk,sd,d,al,be,pl):
   if e[1]==0:return e[2]
   if e[1]==1 and e[2]>=be:return e[2]
   if e[1]==2 and e[2]<=al:return e[2]
+  if e[1]==1:al=max(al,e[2])
+  else:be=min(be,e[2])
  ms.sort(key=lambda m:-len(m[0]))
  if e and e[3]in ms:ms.remove(e[3]);ms.insert(0,e[3])
  a0=al;bs=-1e9;bv=None
@@ -119,7 +121,7 @@ def rt(bm,bk,wm,wk,sd,lg):
    best=cb;d+=1
   except X:break
  return best
-def post(p,b):return json.load(u.urlopen(u.Request(U+p,data=json.dumps(b).encode(),headers={'Content-Type':'application/json'})))
+def post(p,b):return json.load(u.urlopen(u.Request(U+p,data=json.dumps(b).encode())))
 def sq(s):r=int(s[1])-1;return r*4+((ord(s[0])-97-(r&1))>>1)
 def nm(i):r=i>>2;return'%c%d'%(97+(i&3)*2+(r&1),r+1)
 def ps(p):
