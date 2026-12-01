@@ -56,7 +56,7 @@ def ap(bm,bk,wm,wk,sd,mv):
  em&=~c;ek&=~c
  return(om,ok,em,ek)if sd==0 else(em,ek,om,ok)
 def ev(bm,bk,wm,wk,sd):
- s=300*(bk.bit_count()-wk.bit_count());b=bm
+ s=330*(bk.bit_count()-wk.bit_count());b=bm
  while b:
   q=b&-b;b-=q;s+=VB[q.bit_length()-1]
  b=wm
@@ -74,8 +74,6 @@ def sr(bm,bk,wm,wk,sd,d,al,be,pl):
   if e[1]==0:return e[2]
   if e[1]==1 and e[2]>=be:return e[2]
   if e[1]==2 and e[2]<=al:return e[2]
-  if e[1]==1:al=max(al,e[2])
-  else:be=min(be,e[2])
  ms.sort(key=lambda m:-len(m[0]))
  if e and e[3]in ms:ms.remove(e[3]);ms.insert(0,e[3])
  a0=al;bs=-1e9;bv=None
