@@ -1,9 +1,9 @@
 import os,json,urllib.request as u
 U=os.environ['MAKEFUN_ENV_URL']
-A=[0,3,6,10,15,21,28,0]
+A=[-2,2,4,0,3,7,5,1,4,8,10,6,10,14,12,8,13,17,19,15,21,25,23,19,26,30,32,28,0,0,0,0]
 EV=0x0f0f0f0f;OD=EV<<4;FA=0x01010101;FH=FA<<7
-VB=[100+A[i>>2]for i in range(32)]
-VW=[100+A[7-i//4]for i in range(32)]
+VB=[100+A[i]for i in range(32)]
+VW=[100+A[31-i]for i in range(32)]
 N=0;TT={}
 class X(Exception):pass
 def st(b,d):
@@ -65,7 +65,7 @@ def ev(bm,bk,wm,wk,sd):
  return s if sd==0 else-s
 def sr(bm,bk,wm,wk,sd,d,al,be,pl):
  global N;N+=1
- if N>16e3:raise X
+ if N>12e3:raise X
  ms=gen(bm,bk,wm,wk,sd)
  if not ms:return pl-1e5
  if d<=0:return qs(bm,bk,wm,wk,sd,al,be,pl)
@@ -91,7 +91,7 @@ def sr(bm,bk,wm,wk,sd,d,al,be,pl):
  return bs
 def qs(bm,bk,wm,wk,sd,al,be,pl):
  global N;N+=1
- if N>16e3:raise X
+ if N>12e3:raise X
  ms=gen(bm,bk,wm,wk,sd)
  if not ms:return pl-1e5
  s=ev(bm,bk,wm,wk,sd)
