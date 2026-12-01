@@ -97,7 +97,7 @@ def qs(bm,bk,wm,wk,sd,al,be,pl):
  s=ev(bm,bk,wm,wk,sd)
  if s>=be:return s
  if s>al:al=s
- if len(ms[0][0])<2:return al
+ if len(ms[0][0])<3:return al
  ms.sort(key=lambda m:-len(m[0]))
  for m in ms:
   v=-qs(*ap(bm,bk,wm,wk,sd,m),1-sd,-be,-al,pl+1)
