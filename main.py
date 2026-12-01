@@ -65,7 +65,7 @@ def ev(bm,bk,wm,wk,sd):
  return s if sd==0 else-s
 def sr(bm,bk,wm,wk,sd,d,al,be,pl):
  global N;N+=1
- if N>12e3:raise X
+ if N>16e3:raise X
  ms=gen(bm,bk,wm,wk,sd)
  if not ms:return pl-1e5
  if d<=0:return qs(bm,bk,wm,wk,sd,al,be,pl)
@@ -91,7 +91,7 @@ def sr(bm,bk,wm,wk,sd,d,al,be,pl):
  return bs
 def qs(bm,bk,wm,wk,sd,al,be,pl):
  global N;N+=1
- if N>12e3:raise X
+ if N>16e3:raise X
  ms=gen(bm,bk,wm,wk,sd)
  if not ms:return pl-1e5
  s=ev(bm,bk,wm,wk,sd)
