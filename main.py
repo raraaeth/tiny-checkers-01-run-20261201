@@ -62,7 +62,7 @@ def ev(bm,bk,wm,wk,sd):
  b=wm
  while b:
   q=b&-b;b-=q;s-=VW[q.bit_length()-1]
- return s+3 if sd==0 else-s+3
+ return s if sd==0 else-s
 def sr(bm,bk,wm,wk,sd,d,al,be,pl):
  global N;N+=1
  if N>16e3:raise X
