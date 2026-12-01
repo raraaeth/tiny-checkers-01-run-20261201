@@ -56,13 +56,13 @@ def ap(bm,bk,wm,wk,sd,mv):
  em&=~c;ek&=~c
  return(om,ok,em,ek)if sd==0 else(em,ek,om,ok)
 def ev(bm,bk,wm,wk,sd):
- s=330*(bk.bit_count()-wk.bit_count());b=bm
+ s=300*(bk.bit_count()-wk.bit_count());b=bm
  while b:
   q=b&-b;b-=q;s+=VB[q.bit_length()-1]
  b=wm
  while b:
   q=b&-b;b-=q;s-=VW[q.bit_length()-1]
- return s if sd==0 else-s
+ return s+3 if sd==0 else-s+3
 def sr(bm,bk,wm,wk,sd,d,al,be,pl):
  global N;N+=1
  if N>16e3:raise X
