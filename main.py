@@ -113,7 +113,7 @@ def rt(bm,bk,wm,wk,sd,lg):
     c=0
     for a,b in zip(p,p[1:]):
      if abs(a//4-b//4)==2:
-      ra=a>>2;ca=(a&3)*2+(ra&1);rb=b>>2;cb=(b&3)*2+(rb&1);rm=(ra+rb)//2;cm=(ca+cb)//2;c|=1<<(rm*4+((cm-(rm&1))>>1))
+      ra=a>>2;ca=(a&3)*2+(ra&1);rb=b>>2;cc=(b&3)*2+(rb&1);rm=(ra+rb)//2;cm=(ca+cc)//2;c|=1<<(rm*4+((cm-(rm&1))>>1))
     v=-sr(*ap(bm,bk,wm,wk,sd,(p,c)),1-sd,d-1,-1e9,1e9,1)
     if v>cv:cv=v;cb=p
    best=cb;d+=1
