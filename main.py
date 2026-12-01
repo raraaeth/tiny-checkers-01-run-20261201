@@ -105,22 +105,20 @@ def qs(bm,bk,wm,wk,sd,al,be,pl):
   if al>=be:break
  return al
 def rt(bm,bk,wm,wk,sd,lg):
- global N;N=0;best=lg[0];d=1
+ global N;N=0;best=lg[0][0];d=1
  while d<64:
   try:
    cb=None;cv=-1e9
-   for p in lg:
-    c=0
-    for a,b in zip(p,p[1:]):
-     if abs(a//4-b//4)==2:
-      ra=a>>2;ca=(a&3)*2+(ra&1);rb=b>>2;cc=(b&3)*2+(rb&1);rm=(ra+rb)//2;cm=(ca+cc)//2;c|=1<<(rm*4+((cm-(rm&1))>>1))
-    v=-sr(*ap(bm,bk,wm,wk,sd,(p,c)),1-sd,d-1,-1e9,1e9,1)
-    if v>cv:cv=v;cb=p
-   best=cb;d+=1
+   for i,(p,c) in enumerate(lg):
+    if i:
+     v=-sr(*ap(bm,bk,wm,wk,sd,(p,c)),1-sd,d-1,-cv-1,-cv,1)
+     if v>cv:v=-sr(*ap(bm,bk,wm,wk,sd,(p,c)),1-sd,d-1,-1e9,1e9,1)
+    else:v=-sr(*ap(bm,bk,wm,wk,sd,(p,c)),1-sd,d-1,-1e9,1e9,1)
+    if v>cv:cv=v;cb=(p,c)
+   lg.remove(cb);lg.insert(0,cb);best=cb[0];d+=1
   except X:break
  return best
 def post(p,b):return json.load(u.urlopen(u.Request(U+p,data=json.dumps(b).encode())))
-def sq(s):r=int(s[1])-1;return r*4+((ord(s[0])-97-(r&1))>>1)
 def nm(i):r=i>>2;return'%c%d'%(97+(i&3)*2+(r&1),r+1)
 def ps(p):
  B=[0]*4
@@ -133,7 +131,6 @@ def main():
   if g.get('status')=='done':return
   while g.get('status')=='your_move':
    bm,bk,wm,wk,sd=ps(g['position'])
-   lg=[tuple(sq(m[i:i+2])for i in range(0,len(m),2))for m in g['legal_moves']]
-   mv=rt(bm,bk,wm,wk,sd,lg)
+   mv=rt(bm,bk,wm,wk,sd,gen(bm,bk,wm,wk,sd))
    g=post('/move',{'game':g['game'],'move':''.join(nm(s)for s in mv)})
 main()
